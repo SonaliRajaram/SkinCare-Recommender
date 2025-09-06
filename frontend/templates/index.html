@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skincare Recommender</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="background"></div>
+  
+  <div class="container">
+    <header>
+      <h1>Find Your Skincare Match</h1>
+      <p class="subtitle">Answer a few simple questions — we’ll recommend what’s best for you.</p>
+    </header>
+
+    <form id="rec-form">
+      <div class="grid">
+        <!-- 1. Product Goal / Type -->
+        <label>
+          <span>What type of product are you looking for?</span>
+          <select name="product_type">
+            <option value="">Any</option>
+            <option>Cleanser</option>
+            <option>Moisturizer</option>
+            <option>Serum</option>
+            <option>Sunscreen</option>
+            <option>Toner</option>
+            <option>Face Mask</option>
+            <option>Eye Cream</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <!-- 2. Skin Type -->
+        <label>
+          <span>What is your skin type?</span>
+          <select name="skin_type">
+            <option value="">Not sure</option>
+            <option>Dry</option>
+            <option>Oily</option>
+            <option>Normal</option>
+            <option>Combination</option>
+            <option>Sensitive</option>
+          </select>
+        </label>
+
+        <!-- Concerns -->
+        <label>
+          <span>Any skin concerns?</span>
+          <select name="concerns" multiple size="5">
+            <option>Acne / Breakouts</option>
+            <option>Dry patches</option>
+            <option>Oiliness / Shine</option>
+            <option>Redness / Sensitivity</option>
+            <option>Dullness / Uneven tone</option>
+          </select>
+          <small>Hold Ctrl/Cmd to select multiple</small>
+        </label>
+
+        <!-- 3. Budget -->
+        <label>
+          <span>What is your budget?</span>
+          <select name="budget">
+            <option value="">Any</option>
+            <option>Less than $10</option>
+            <option>$10 - $30</option>
+            <option>$30 - $50</option>
+            <option>$50+</option>
+          </select>
+        </label>
+
+        <!-- 4. Brand Preference -->
+        <label>
+          <span>Preferred brand?</span>
+          <input name="brand" placeholder="Type brand or leave blank"/>
+        </label>
+
+        <!-- 5. Ingredient Preferences / Allergies -->
+        <label>
+          <span>Ingredient preferences / allergies</span>
+          <select name="ingredient_prefs" multiple size="4">
+            <option>Fragrance-free</option>
+            <option>Paraben-free</option>
+            <option>Vegan / Natural</option>
+            <option>No preference</option>
+          </select>
+        </label>
+
+        <!-- 6. Specific Product (optional) -->
+        <label>
+          <span>Specific product name (optional)</span>
+          <input name="product_name" placeholder="e.g., 'Niacinamide Serum'"/>
+        </label>
+
+        <!-- 7. Priority / Focus -->
+        <label>
+          <span>What matters most?</span>
+          <select name="priority">
+            <option value="">No specific priority</option>
+            <option>Hydration / Moisturization</option>
+            <option>Anti-aging / Wrinkle reduction</option>
+            <option>Oil control / Matte finish</option>
+            <option>Brightening / Even skin tone</option>
+            <option>Sensitive skin friendly</option>
+          </select>
+        </label>
+
+        <!-- Top K -->
+        <label>
+          <span>How many results?</span>
+          <select name="top_k">
+            <option>5</option>
+            <option selected>10</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Get Recommendations</button>
+    </form>
+
+    <div id="results" class="cards"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
